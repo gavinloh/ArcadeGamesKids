@@ -215,7 +215,7 @@
   Art.POSTERS.numbers = (c, w, h) => {
     const m = Math.min(w, h * 1.3);
     Art.meadow(c, w, h, ['#5a2266', '#c8527a']);
-    const B = [[0.86, 0.24, 0.13, 3, '#2f7fd6'], [0.6, 0.2, 0.1, 1, '#d9452f'], [0.72, 0.56, 0.12, 2, '#2f8f57'], [0.95, 0.62, 0.08, 5, '#8a4fc4']];
+    const B = [[0.86, 0.24, 0.13, 3, '#2f7fd6'], [0.6, 0.2, 0.1, 1, '#d9452f'], w < h ? [0.84, 0.44, 0.11, 2, '#2f8f57'] : [0.72, 0.56, 0.12, 2, '#2f8f57'], [0.95, 0.63, 0.08, 5, '#8a4fc4']];
     for (const [x, y, r, n, color] of B) Art.bubble(c, w * x, h * y, m * r, n, color);
     Art.pic(c, 'ladybird', w * 0.16, h * 0.24, m * 0.11);
     Art.pic(c, 'caterpillar', w * 0.76, h * 0.86, m * 0.15);

@@ -7,8 +7,9 @@
 // right. Only place() and unplace() know the difference, so turning the device in the
 // middle of a game keeps everything where it was.
 //
-// A game without steering (numbers.js) brings its own update(), tap() and press(), and
-// uses only the screen, loop, sparkles and pause from here.
+// A game that does not travel (numbers.js, garden.js) brings its own update() and tap(),
+// and if needed press() for keys or drag() for sliding. It uses only the screen, loop,
+// sparkles, shields and pause from here.
 const Engine = (() => {
   const FACT_AT = [0.18, 0.5, 0.82];
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -96,12 +97,14 @@ const Engine = (() => {
     canvas.addEventListener('pointerdown', (e) => {
       try { canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
       if (!g || g.paused) return;
-      if (game.tap) return game.tap(e.clientX, e.clientY, E);
       g.finger = e.pointerId;
+      if (game.tap) return game.tap(e.clientX, e.clientY, E);
       steer(e);
     });
     canvas.addEventListener('pointermove', (e) => {
-      if (g && (e.pointerType === 'mouse' || e.pointerId === g.finger)) steer(e);
+      if (!g || g.paused || (e.pointerType !== 'mouse' && e.pointerId !== g.finger)) return;
+      if (game.drag) game.drag(e.clientX, e.clientY, E);
+      else steer(e);
     });
     window.addEventListener('keydown', (e) => {
       const k = keyName(e);
@@ -414,7 +417,9 @@ const Engine = (() => {
   const E = {
     get g() { return g; }, get W() { return W; }, get H() { return H; }, get S() { return S; },
     get wide() { return wide; }, get inset() { return inset; }, get calm() { return calm.matches; },
-    place, add, burst, finish, rand, clamp, drawGift, drawShield,
+    // left and right on the keyboard, as -1, 0 or 1
+    axis: () => [...keys].reduce((x, k) => x + KEYS[k][0], 0),
+    place, add, burst, bump, finish, rand, clamp, drawGift, drawShield,
   };
   return { setup, start, pause, resume, refill, stop, backdrop, peek, active: () => !!g && !g.paused };
 })();
