@@ -1,8 +1,10 @@
 // Earth Defenders: fly a rocket, clear space rocks, and send aliens home in bubbles.
 const SpaceGame = {
+  // rush: how much faster things fly by the end of a mission (0.25 is 25% faster).
+  // split: big rocks break into two small ones.
   tune: {
-    little: { time: 50, every: [1.7, 1.2], speed: [0.15, 0.21], treasure: [1.5, 2.6], alien: 0.3, hearts: 5, shot: 15, reload: 0.3, grab: 1.7, big: 0.1 },
-    captain: { time: 65, every: [0.95, 0.55], speed: [0.22, 0.36], treasure: [1.5, 2.6], alien: 0.4, hearts: 3, shot: 8, reload: 0.24, grab: 1.2, big: 0.35 },
+    little: { time: 50, every: [1.7, 1.2], speed: [0.15, 0.21], treasure: [1.5, 2.6], alien: 0.3, hearts: 5, shot: 15, reload: 0.3, grab: 1.7, big: 0.1, rush: 0, split: false },
+    captain: { time: 65, every: [0.85, 0.45], speed: [0.22, 0.36], treasure: [1.5, 2.6], alien: 0.4, hearts: 3, shot: 8, reload: 0.24, grab: 1.2, big: 0.35, rush: 0.25, split: true },
   },
   range: [0.09, 0.62], // how far back and forward the ship may go
   agile: 11,
@@ -21,13 +23,14 @@ const SpaceGame = {
   spawn(dt, E) {
     const { g, S, rand, add } = E;
     const w = g.wait, T = g.T;
+    const pace = 1 + T.rush * g.p;
     w.hazard -= dt;
     if (w.hazard <= 0) {
       w.hazard = (T.every[0] + (T.every[1] - T.every[0]) * g.p) * rand(0.75, 1.25);
-      if (Math.random() < T.alien) add('alien', rand(0.16, 0.84), { bad: true, r: 25 * S, speed: rand(...T.speed) * 0.85, sway: 0.09 });
+      if (Math.random() < T.alien) add('alien', rand(0.16, 0.84), { bad: true, r: 25 * S, speed: rand(...T.speed) * 0.85 * pace, sway: 0.09 });
       else {
         const big = Math.random() < T.big;
-        add('rock', rand(0.1, 0.9), { bad: true, r: (big ? 38 : rand(20, 28)) * S, hp: big ? 2 : 1, sway: g.m.id === 'jupiter' ? 0.13 : 0 });
+        add('rock', rand(0.1, 0.9), { bad: true, big, speed: rand(...T.speed) * pace, r: (big ? 38 : rand(20, 28)) * S, hp: big ? 2 : 1, sway: g.m.id === 'jupiter' ? 0.13 : 0 });
       }
     }
     if (g.m.id === 'saturn' && (w.row -= dt) <= 0) {
@@ -35,7 +38,7 @@ const SpaceGame = {
       const n = 6, hole = Math.floor(Math.random() * (n - 1));
       for (let i = 0; i < n; i++) {
         if (i === hole || i === hole + 1) continue;
-        add('rock', (i + 0.5) / n, { bad: true, r: 17 * S, speed: T.speed[0], v: 1.12 + (i % 2) * 0.03 });
+        add('rock', (i + 0.5) / n, { bad: true, r: 17 * S, speed: T.speed[0] * pace, v: 1.12 + (i % 2) * 0.03 });
       }
     }
   },
@@ -50,17 +53,26 @@ const SpaceGame = {
       b.v += dt * 1.15;
       b.u += b.du * dt;
     }
+    // the two halves of a broken rock drift apart
+    for (const o of g.things) if (o.du) o.u = Math.min(0.94, Math.max(0.06, o.u + o.du * dt));
     g.shots = g.shots.filter((b) => !b.gone && b.v < 1.05);
   },
 
-  hit(o, x, y, { g, S, place, burst }) {
+  hit(o, x, y, E) {
+    const { g, S, place, burst } = E;
     if (o.v > 1.02) return;
     for (const b of g.shots) {
       if (b.gone) continue;
       const [bx, by] = place(b.u, b.v);
       if (Math.hypot(x - bx, y - by) >= o.r + g.T.shot * S) continue;
       b.gone = true;
-      if (--o.hp <= 0) return this.remove(o, { g, place, burst });
+      if (--o.hp <= 0) {
+        // never split right in front of the ship, where there is no time to dodge
+        if (o.big && g.T.split && o.v - g.ship.v > 0.25) {
+          for (const du of [-0.09, 0.09]) E.add('rock', o.u + du * 0.4, { bad: true, v: o.v, r: 19 * S, speed: o.speed, du });
+        }
+        return this.remove(o, E);
+      }
       burst(bx, by, [g.m.rock[2]], 4, 3);
     }
   },
