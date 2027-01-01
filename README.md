@@ -1,6 +1,11 @@
 # Arcade Explorers
 
-Friendly arcade games for children under 10. They run in the browser on phones and tablets, held upright or sideways, and work offline after the first visit. There are no ads, no accounts and no data collection. Stickers and settings are saved on the device only.
+Educational arcade games for children under 10. Children learn about space and the ocean by playing: every mission teaches three short facts, then checks what they remember with one picture question.
+
+- **Made for young learners:** two levels (ages 4 to 6 and 7 to 9), short sentences, and facts read aloud for children who cannot read yet.
+- **Kind by design:** no violence and no "game over". A wrong answer gets "Good try! Have another look."
+- **Safe:** no ads, no accounts and no data collection. Stickers and settings are saved on the device only.
+- **Easy to play:** runs in the browser on phones and tablets, held upright or sideways, and works offline after the first visit.
 
 ## Games
 
