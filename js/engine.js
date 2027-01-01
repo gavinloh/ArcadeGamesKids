@@ -7,7 +7,7 @@
 // right. Only place() and unplace() know the difference, so turning the device in the
 // middle of a game keeps everything where it was.
 //
-// A game that does not travel (numbers.js, garden.js) brings its own update() and tap(),
+// A game that does not travel (numbers.js, garden.js, dino.js) brings its own update() and tap(),
 // and if needed press() for keys or drag() for sliding. It uses only the screen, loop,
 // sparkles, shields and pause from here.
 const Engine = (() => {
@@ -109,7 +109,7 @@ const Engine = (() => {
     window.addEventListener('keydown', (e) => {
       const k = keyName(e);
       if (g && !g.paused && game.press) {
-        if (game.press(k, E)) e.preventDefault();
+        if (e.repeat || game.press(k, E)) e.preventDefault(); // holding a key counts once
         return;
       }
       if (KEYS[k] && g && !g.paused) { keys.add(k); e.preventDefault(); }

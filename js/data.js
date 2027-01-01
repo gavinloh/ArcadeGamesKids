@@ -183,7 +183,3 @@ const MISSIONS = [
     },
   },
 ];
-
-const COMING_NEXT = [
-  { pic: 'dino', name: 'Dino Dash', about: 'Meet dinosaurs' },
-];

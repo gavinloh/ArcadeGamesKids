@@ -1,10 +1,10 @@
 # Arcade Explorers
 
-**Educational arcade games for children under 10. Learn about space, the ocean, numbers and plants by playing.**
+**Educational arcade games for children under 10. Learn about space, the ocean, numbers, plants and dinosaurs by playing.**
 
 **Play now: https://gavinloh.github.io/ArcadeGamesKids/**
 
-Arcade Explorers turns screen time into discovery. Children fly a rocket past the planets, steer a submarine through the sea, pop bubbles to solve number puzzles or grow a plant from a seed, and learn something real on every trip: why Mars is red, why we need the Sun, how many hearts an octopus has, and why plastic bags are dangerous for turtles.
+Arcade Explorers turns screen time into discovery. Children fly a rocket past the planets, steer a submarine through the sea, pop bubbles to solve number puzzles, grow a plant from a seed or run as a dinosaur, and learn something real on every trip: why Mars is red, why we need the Sun, how many hearts an octopus has, and why plastic bags are dangerous for turtles.
 
 It is free and runs in the browser on phones and tablets, held upright or sideways. There is nothing to install.
 
@@ -15,7 +15,7 @@ Every mission follows the same four steps, so children soon know what to expect:
 1. **Listen to the story.** A short introduction says where they are going and who needs help.
 2. **Discover three facts.** Children catch a fact star or meet an animal. The obstacles clear away while the fact is on screen, so there is time to read or listen.
 3. **Answer one picture question.** It checks something they can learn in the mission. A wrong answer gets "Good try! Have another look", and they can try again.
-4. **Earn a sticker.** There are 24 to collect. Tapping one in the sticker book plays its facts again, which helps children remember them.
+4. **Earn a sticker.** There are 30 to collect. Tapping one in the sticker book plays its facts again, which helps children remember them.
 
 ## The games
 
@@ -73,16 +73,27 @@ Slide the smiling flowerpot to catch what the plant needs, and dodge the litter.
 | Rice | Lots and lots of water | It often grows in flooded fields, and every grain is a seed |
 | Apple tree | A bit of everything | It starts as a tiny pip, and trees help to clean the air |
 
-**Coming soon:** Dino Dash (meet dinosaurs).
+### Dino Dash: meet the dinosaurs
+
+Play as the dinosaur! It runs by itself, and children tap to jump over rocks, logs and nests. They find fossils that teach a fact, and eat the right food: leaves for plant eaters, meat for meat eaters. In the Captain level other food appears too, so children must remember what their dinosaur eats. A wrong snack costs nothing.
+
+| Mission | What children discover |
+|---|---|
+| Triceratops | Its name means three-horned face, and it snipped plants with a beak |
+| T. rex | It was a meat eater, with huge teeth and two fingers on each tiny hand |
+| Stegosaurus | It had big plates on its back and sharp spikes on its tail |
+| Diplodocus | It was as long as two buses, and swallowed leaves without chewing |
+| Velociraptor | It was the size of a turkey and had feathers. Birds are living dinosaurs |
+| Pteranodon | It was not a dinosaur, but a flying reptile that ate fish |
 
 ## Skills children practise
 
 - **Maths:** counting, comparing, adding, taking away and counting in steps
-- **Science:** planets, the Sun, sea animals, and what plants need to grow
+- **Science:** planets, the Sun, sea animals, what plants need to grow, and life long ago
 - **Caring for nature:** protecting Earth, keeping litter out of the sea and giving animals space
 - **Listening and early reading:** short, simple sentences that can be read aloud
 - **Memory and thinking:** remembering a fact and using it to answer a question
-- **Hand and eye coordination:** steering with one finger and tapping moving bubbles
+- **Hand and eye coordination:** steering with one finger and tapping at the right moment
 
 ## Two levels
 
@@ -100,7 +111,7 @@ Slide the smiling flowerpot to catch what the plant needs, and dodge the litter.
 - **Sound is up to you.** Music and the reading voice can each be turned off.
 - **It works offline** after the first visit, and can be added to the home screen.
 
-Questions to ask after playing: *Why is Mars red? What does the Sun do for us? Why should we put our litter in the bin? What does a cactus need that rice does not?*
+Questions to ask after playing: *Why is Mars red? What does the Sun do for us? Why should we put our litter in the bin? What does a cactus need that rice does not? Which animals today are living dinosaurs?*
 
 ## For developers
 
@@ -116,12 +127,12 @@ Steer with a finger, the mouse, the arrow keys or WASD. Press P or Escape to pau
 
 | File | What it holds |
 |---|---|
-| `js/data.js`, `js/data-sea.js`, `js/data-numbers.js`, `js/data-garden.js` | Facts, stories and quiz questions for each game |
+| `js/data.js`, `js/data-sea.js`, `js/data-numbers.js`, `js/data-garden.js`, `js/data-dino.js` | Facts, stories and quiz questions for each game |
 | `js/games.js` | The list of games and the words on their screens. Add new games here |
-| `js/art.js`, `js/art-sea.js`, `js/art-numbers.js`, `js/art-garden.js` | Every drawing |
+| `js/art.js`, `js/art-sea.js`, `js/art-numbers.js`, `js/art-garden.js`, `js/art-dino.js` | Every drawing |
 | `js/sound.js` | Saved progress, sounds, music, read-aloud voice |
 | `js/engine.js` | What the games share: steering, rotation, shields, facts, game loop |
-| `js/space.js`, `js/sea.js`, `js/numbers.js`, `js/garden.js` | Each game's rules, obstacles and difficulty settings (`tune`) |
+| `js/space.js`, `js/sea.js`, `js/numbers.js`, `js/garden.js`, `js/dino.js` | Each game's rules, obstacles and difficulty settings (`tune`) |
 | `js/main.js` | Menus, quiz and stickers |
 | `sw.js` | Offline support. Add new files to its list, and change the `CACHE` name when you release |
 
