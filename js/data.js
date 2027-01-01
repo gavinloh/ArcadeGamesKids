@@ -186,6 +186,5 @@ const MISSIONS = [
 
 const COMING_NEXT = [
   { pic: 'garden', name: 'Garden Catch', about: 'Grow a plant' },
-  { pic: 'numbers', name: 'Number Pop', about: 'Count and add' },
   { pic: 'dino', name: 'Dino Dash', about: 'Meet dinosaurs' },
 ];

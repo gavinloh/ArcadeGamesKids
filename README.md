@@ -1,10 +1,10 @@
 # Arcade Explorers
 
-**Educational arcade games for children under 10. Learn about space and the ocean by playing.**
+**Educational arcade games for children under 10. Learn about space, the ocean and numbers by playing.**
 
 **Play now: https://gavinloh.github.io/ArcadeGamesKids/**
 
-Arcade Explorers turns screen time into discovery. Children fly a rocket past the planets or steer a submarine through the sea, and learn something real on every trip: why Mars is red, why we need the Sun, how many hearts an octopus has, and why plastic bags are dangerous for turtles.
+Arcade Explorers turns screen time into discovery. Children fly a rocket past the planets steer a submarine through the sea or pop bubbles to solve number puzzles, and learn something real on every trip: why Mars is red, why we need the Sun, how many hearts an octopus has, and why plastic bags are dangerous for turtles.
 
 It is free and runs in the browser on phones and tablets, held upright or sideways. There is nothing to install.
 
@@ -15,7 +15,7 @@ Every mission follows the same four steps, so children soon know what to expect:
 1. **Listen to the story.** A short introduction says where they are going and who needs help.
 2. **Discover three facts.** Children catch a fact star or meet an animal. The obstacles clear away while the fact is on screen, so there is time to read or listen.
 3. **Answer one picture question.** It checks something they can learn in the mission. A wrong answer gets "Good try! Have another look", and they can try again.
-4. **Earn a sticker.** There are 12 to collect. Tapping one in the sticker book plays its facts again, which helps children remember them.
+4. **Earn a sticker.** There are 18 to collect. Tapping one in the sticker book plays its facts again, which helps children remember them.
 
 ## The games
 
@@ -45,15 +45,31 @@ Steer a submarine and pick up litter. The water starts murky and turns clear as 
 | Blue whale | The biggest animal we know of eats tiny krill, and its songs travel a long way |
 | Anglerfish | Sunlight cannot reach the deep sea, so many animals there make their own light |
 
-**Coming soon:** Garden Catch (grow a plant), Number Pop (count and add) and Dino Dash (meet dinosaurs).
+### Number Pop: enjoy numbers
+
+Read or listen to a number puzzle, then tap the bubble with the answer. Each mission has nine puzzles, made up fresh every time. Wrong taps cost nothing, and after two the right bubble glows to help.
+
+| Mission | Number skill | What children discover |
+|---|---|---|
+| Caterpillar | Count in order, and count back | It hatches from an egg and turns into a butterfly or a moth |
+| Ladybird | Count how many | It has six legs and helps gardens by eating greenfly |
+| Elephant | Find the biggest or smallest number | It is the biggest animal on land and lives in a family |
+| Bee | Add two groups | It has five eyes and helps fruit to grow |
+| Frog | Take away | It starts life as a tadpole with a tail |
+| Penguin | Count in twos, fives and tens | It cannot fly, and emperor dads keep the egg warm on their feet |
+
+For Little Explorers, every answer is 10 or less. Number Captains add and take away with numbers up to 19, and compare numbers up to 99.
+
+**Coming soon:** Garden Catch (grow a plant) and Dino Dash (meet dinosaurs).
 
 ## Skills children practise
 
+- **Maths:** counting, comparing, adding, taking away and counting in steps
 - **Science:** planets, the Sun, sea animals and where they live
 - **Caring for nature:** protecting Earth, keeping litter out of the sea and giving animals space
 - **Listening and early reading:** short, simple sentences that can be read aloud
 - **Memory and thinking:** remembering a fact and using it to answer a question
-- **Hand and eye coordination:** steering with one finger
+- **Hand and eye coordination:** steering with one finger and tapping moving bubbles
 
 ## Two levels
 
@@ -87,12 +103,12 @@ Steer with a finger, the mouse, the arrow keys or WASD. Press P or Escape to pau
 
 | File | What it holds |
 |---|---|
-| `js/data.js`, `js/data-sea.js` | Facts, stories and quiz questions for each game |
+| `js/data.js`, `js/data-sea.js`, `js/data-numbers.js` | Facts, stories and quiz questions for each game |
 | `js/games.js` | The list of games and the words on their screens. Add new games here |
-| `js/art.js`, `js/art-sea.js` | Every drawing |
+| `js/art.js`, `js/art-sea.js`, `js/art-numbers.js` | Every drawing |
 | `js/sound.js` | Saved progress, sounds, music, read-aloud voice |
 | `js/engine.js` | What the games share: steering, rotation, shields, facts, game loop |
-| `js/space.js`, `js/sea.js` | Each game's rules, obstacles and difficulty settings (`tune`) |
+| `js/space.js`, `js/sea.js`, `js/numbers.js` | Each game's rules, obstacles and difficulty settings (`tune`) |
 | `js/main.js` | Menus, quiz and stickers |
 | `sw.js` | Offline support. Add new files to its list, and change the `CACHE` name when you release |
 

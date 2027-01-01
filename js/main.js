@@ -21,6 +21,7 @@
     for (const el of document.querySelectorAll('.sheet')) el.hidden = true;
     clearTimeout(bannerTimer);
     document.body.dataset.screen = id;
+    document.body.dataset.playing = Object.keys(GAMES).find((k) => GAMES[k] === game);
     $('hud').hidden = id !== 'play';
     if (id !== 'play') Engine.backdrop(game.rules);
     const el = $(id);
@@ -49,7 +50,7 @@
     $('planets').innerHTML = game.missions.map((m) => `
       <button data-mission="${m.id}" class="${m === next ? 'next' : ''}">
         ${art(m.art)}
-        <span>${m.name}</span>
+        <span>${m.name}</span>${m.skill ? `<small>${m.skill}</small>` : ''}
         ${got[m.id] ? `<i class="done" role="img" aria-label="Sticker earned">${icon('star')}</i>` : ''}
       </button>`).join('');
     const level = Store.get('level');
@@ -98,15 +99,17 @@
     $('hud-planet').innerHTML = art(mission.art);
     $('hint').textContent = game.hint;
     $('resume-words').textContent = game.resume;
-    $('rest-title').textContent = game.rest;
-    $('again-words').textContent = game.again;
+    $('rest-title').textContent = game.rest || '';
+    $('again-words').textContent = game.again || '';
     $('rest-other').textContent = game.other;
     $('fact').hidden = true;
     $('hint').hidden = false;
     show('play');
     Engine.start(game.rules, mission, Store.get('level'), {
       moved: () => { $('hint').hidden = true; },
+      say: (text) => read(text),
       hearts(n, max) {
+        $('hearts').hidden = !max; // some games have no shields
         $('hearts').innerHTML = Array.from({ length: max }, (_, i) => `<svg class="${i < n ? '' : 'off'}" aria-hidden="true"><use href="#i-heart"/></svg>`).join('');
         $('hearts').setAttribute('aria-label', `${n} of ${max} shields`);
       },

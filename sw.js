@@ -1,10 +1,10 @@
 // Keeps a copy of the app on the device so it opens without internet.
 // Each visit also fetches fresh files in the background for next time.
-const CACHE = 'arcade-explorers-v2';
+const CACHE = 'arcade-explorers-v3';
 const FILES = [
   './', 'index.html', 'css/style.css', 'fonts/fredoka.woff2', 'manifest.webmanifest',
-  'js/data.js', 'js/data-sea.js', 'js/art.js', 'js/art-sea.js', 'js/sound.js', 'js/engine.js',
-  'js/space.js', 'js/sea.js', 'js/games.js', 'js/main.js',
+  'js/data.js', 'js/data-sea.js', 'js/data-numbers.js', 'js/art.js', 'js/art-sea.js', 'js/art-numbers.js', 'js/sound.js', 'js/engine.js',
+  'js/space.js', 'js/sea.js', 'js/numbers.js', 'js/games.js', 'js/main.js',
   'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
