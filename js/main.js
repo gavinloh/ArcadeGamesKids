@@ -97,7 +97,7 @@
     Voice.stop();
     $('hud-treasure-art').innerHTML = art(game.icon(mission));
     $('hud-planet').innerHTML = art(mission.art);
-    $('hint').textContent = game.hint;
+    $('hint').textContent = mission.hint || game.hint;
     $('resume-words').textContent = game.resume;
     $('rest-title').textContent = game.rest || '';
     $('again-words').textContent = game.again || '';
@@ -260,7 +260,6 @@
   document.addEventListener('contextmenu', (e) => e.preventDefault());
 
   // ---------- start ----------
-  $('coming').innerHTML = COMING_NEXT.map((x) => `<li class="${x.pic}">${art(x.pic)}<div><b>${x.name}</b><span>${x.about}</span></div></li>`).join('');
   $('posters').innerHTML = Object.entries(GAMES).map(([id, x]) => `
     <button class="poster" data-game="${id}" aria-label="Play ${x.name}. ${x.about}">
       ${art(`poster:${id}`)}

@@ -590,36 +590,6 @@ const Art = (() => {
       poly(c, [[-0.45, 0.45], [0.45, 0.45], [0.32, 1], [-0.32, 1]], '#d9764a');
       box(c, -0.52, 0.38, 1.04, 0.2, 0.05, '#ea8f5f');
     },
-    numbers(c) {
-      for (const [x, y, r, n, color] of [[-0.42, 0.3, 0.54, '1', '#ff7a66'], [0.48, 0.42, 0.42, '3', '#2f8fe8'], [0.2, -0.46, 0.5, '2', '#35a871']]) {
-        circle(c, x, y, r, color);
-        c.beginPath();
-        c.arc(x, y, r * 0.78, Math.PI * 1.05, Math.PI * 1.4);
-        c.strokeStyle = 'rgba(255,255,255,.8)';
-        c.lineWidth = 0.07;
-        c.lineCap = 'round';
-        c.stroke();
-        c.fillStyle = '#fff';
-        c.font = `600 ${r * 1.2}px Fredoka, sans-serif`;
-        c.textAlign = 'center';
-        c.textBaseline = 'middle';
-        c.fillText(n, x, y + r * 0.08);
-      }
-    },
-    dino(c) {
-      oval(c, 0, 0.88, 0.8, 0.09, 'rgba(40,20,70,.25)');
-      blob(c, [[-0.3, 0.1], [-0.75, 0.2], [-1.15, -0.15], [-0.85, 0.6], [-0.2, 0.7]], '#6b4fc0');
-      box(c, -0.4, 0.35, 0.26, 0.52, 0.1, '#5a3fae');
-      box(c, 0.05, 0.35, 0.26, 0.52, 0.1, '#6b4fc0');
-      blob(c, [[-0.55, 0.2], [-0.2, -0.3], [0.15, -0.6], [0.6, -0.1], [0.45, 0.6], [-0.3, 0.72]], '#7d60d4');
-      blob(c, [[0.02, 0.05], [0.36, 0], [0.42, 0.5], [0, 0.62]], '#cdbcff');
-      box(c, 0, -0.95, 0.88, 0.58, 0.26, '#7d60d4');
-      line(c, [[0.5, -0.52], [0.8, -0.56]], '#4a3296', 0.05);
-      circle(c, 0.34, -0.73, 0.11, '#fff');
-      circle(c, 0.37, -0.72, 0.06, '#24183a');
-      line(c, [[0.42, 0], [0.64, 0.08]], '#6b4fc0', 0.13);
-      for (const [x, y] of [[-0.08, -0.72], [-0.17, -0.42], [-0.42, -0.1]]) circle(c, x, y, 0.1, '#ffc62e');
-    },
   };
   const pic = (c, name, x, y, r, arg) => at(c, x, y, r, 0, () => PIC[name](c, arg));
 
@@ -643,7 +613,7 @@ const Art = (() => {
     starfield(c, w, h, 70);
     const m = Math.min(w, h * 1.3);
     const flat = w > h * 1.1; // a low, wide poster: keep everything clear of the title
-    const low = h < 300, tiny = low && w < 330;
+    const low = h < 380, tiny = low && w < 330;
     const sx = w * (tiny ? 0.5 : flat ? 0.45 : 0.38), sy = h * (tiny ? 0.24 : low ? 0.29 : flat ? 0.36 : 0.45);
     planet(c, 'moon', w * 0.13, h * 0.2, m * 0.075);
     planet(c, 'earth', w * 0.97, h * 1.06, m * 0.5);

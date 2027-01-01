@@ -50,6 +50,8 @@ const Sound = (() => {
     bubble: () => { note(420, { len: 0.16, to: 900, type: 'sine' }); note(640, { at: 0.1, len: 0.16, to: 1200, type: 'sine' }); },
     collect: () => tune([784, 1047], 0.06, { len: 0.12, vol: 0.09 }),
     fact: () => tune([523, 659, 784, 1047], 0.08, { len: 0.22 }),
+    jump: () => note(330, { len: 0.16, to: 620, type: 'sine', vol: 0.12 }),
+    flap: () => note(260, { len: 0.1, to: 380, type: 'sine', vol: 0.1 }),
     bump: () => note(220, { len: 0.3, to: 110, type: 'sine', vol: 0.25 }),
     oops: () => tune([392, 330], 0.14, { len: 0.2, type: 'sine' }),
     win: () => tune([523, 659, 784, 659, 784, 1047], 0.13, { len: 0.3 }),
