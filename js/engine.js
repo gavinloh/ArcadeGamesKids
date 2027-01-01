@@ -6,6 +6,9 @@
 // from 0 to 1. Held upright, the path runs up the screen. Held sideways, it runs to the
 // right. Only place() and unplace() know the difference, so turning the device in the
 // middle of a game keeps everything where it was.
+//
+// A game without steering (numbers.js) brings its own update(), tap() and press(), and
+// uses only the screen, loop, sparkles and pause from here.
 const Engine = (() => {
   const FACT_AT = [0.18, 0.5, 0.82];
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -66,7 +69,7 @@ const Engine = (() => {
   // ---------- steering ----------
   // The ship stays a little ahead of a finger so the finger never hides it.
   function steer(e) {
-    if (!g || g.paused || g.phase !== 'fly') return;
+    if (!g || g.paused || g.phase !== 'fly' || game.tap) return;
     const gap = e.pointerType === 'mouse' ? 0 : 62 * S;
     const [u, v] = unplace(e.clientX + (wide ? gap : 0), e.clientY - (wide ? 0 : gap));
     aim(u, v);
@@ -92,7 +95,9 @@ const Engine = (() => {
     safe = document.getElementById('safe');
     canvas.addEventListener('pointerdown', (e) => {
       try { canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-      if (g) g.finger = e.pointerId;
+      if (!g || g.paused) return;
+      if (game.tap) return game.tap(e.clientX, e.clientY, E);
+      g.finger = e.pointerId;
       steer(e);
     });
     canvas.addEventListener('pointermove', (e) => {
@@ -100,6 +105,10 @@ const Engine = (() => {
     });
     window.addEventListener('keydown', (e) => {
       const k = keyName(e);
+      if (g && !g.paused && game.press) {
+        if (game.press(k, E)) e.preventDefault();
+        return;
+      }
       if (KEYS[k] && g && !g.paused) { keys.add(k); e.preventDefault(); }
     });
     window.addEventListener('keyup', (e) => keys.delete(keyName(e)));
@@ -122,7 +131,7 @@ const Engine = (() => {
       wait: { treasure: 1, gift: 9, star: 0 },
       beat: 0, beats: 0,
     };
-    game.begin(g, E);
+    game.begin(g, E); // before resize(), which draws
     keys.clear();
     resize();
     on.hearts(g.hearts, T.hearts);
@@ -136,7 +145,8 @@ const Engine = (() => {
     raf = requestAnimationFrame(frame);
   }
   function frame(now) {
-    const dt = Math.min(0.05, (now - last) / 1000);
+    // the first frame can be stamped slightly before run(), so never let time go backwards
+    const dt = clamp((now - last) / 1000, 0, 0.05);
     last = now;
     raf = requestAnimationFrame(frame);
     update(dt);
@@ -255,9 +265,35 @@ const Engine = (() => {
   }
 
   // ---------- one step of time ----------
+  function music(dt) {
+    g.beat -= dt;
+    if (g.beat > 0) return;
+    g.beat += game.beat;
+    Sound.beat(g.beats++, game.key(g.m));
+  }
+  function sparkle(dt) {
+    for (const b of g.bits) {
+      b.age += dt;
+      b.x += b.dx * dt;
+      b.y += b.dy * dt;
+      b.dx *= 1 - dt * 2;
+      b.dy *= 1 - dt * 2;
+    }
+    g.bits = g.bits.filter((b) => b.age < b.life);
+  }
+  function finish() {
+    const { on, treasure } = g;
+    pause();
+    on.finish(treasure);
+  }
   function update(dt) {
     const s = g.ship, T = g.T;
     g.t += dt;
+    if (game.update) {
+      music(dt);
+      sparkle(dt);
+      return game.update(dt, E);
+    }
     if (g.phase === 'fly') {
       keySteer(dt);
       // progress waits whenever the next fact has not been found yet
@@ -284,12 +320,7 @@ const Engine = (() => {
     if (g.phase === 'leave') {
       s.fly += dt;
       s.v += dt * (0.1 + s.fly * 1.1);
-      if (s.fly > 1.5) {
-        const { on, treasure } = g;
-        pause();
-        on.finish(treasure);
-        return;
-      }
+      if (s.fly > 1.5) return finish();
     } else s.v += (g.to.v - s.v) * k;
     s.safe = Math.max(0, s.safe - dt);
     s.hurt = Math.max(0, s.hurt - dt);
@@ -297,11 +328,7 @@ const Engine = (() => {
 
     if (g.phase === 'fly') {
       spawn(dt);
-      g.beat -= dt;
-      if (g.beat <= 0) {
-        g.beat += game.beat;
-        Sound.beat(g.beats++, game.key(g.m));
-      }
+      music(dt);
     }
     game.step?.(dt, E);
 
@@ -331,15 +358,8 @@ const Engine = (() => {
       }
       if (o.v < -0.12) o.gone = true;
     }
-    for (const b of g.bits) {
-      b.age += dt;
-      b.x += b.dx * dt;
-      b.y += b.dy * dt;
-      b.dx *= 1 - dt * 2;
-      b.dy *= 1 - dt * 2;
-    }
+    sparkle(dt);
     g.things = g.things.filter((o) => !o.gone);
-    g.bits = g.bits.filter((b) => b.age < b.life);
     for (const q of g.drift) {
       q.v -= dt * q.z * (calm.matches ? 0.05 : 0.22 * game.pace + s.fly * 1.2);
       if (q.v < 0) { q.v = 1; q.u = Math.random(); }
@@ -386,6 +406,7 @@ const Engine = (() => {
       wide, p: g.p, hearts: g.hearts, learned: g.learned, treasure: g.treasure, phase: g.phase, paused: g.paused, quiet: g.quiet,
       ship: place(g.ship.u, g.ship.v), uv: [g.ship.u, g.ship.v],
       things: g.things.map((o) => ({ type: o.type, bad: o.bad, v: o.v, at: place(o.u, o.v) })),
+      ...game.peek?.(g, E),
     };
   }
 
@@ -393,7 +414,7 @@ const Engine = (() => {
   const E = {
     get g() { return g; }, get W() { return W; }, get H() { return H; }, get S() { return S; },
     get wide() { return wide; }, get inset() { return inset; }, get calm() { return calm.matches; },
-    place, add, burst, rand, clamp, drawGift, drawShield,
+    place, add, burst, finish, rand, clamp, drawGift, drawShield,
   };
   return { setup, start, pause, resume, refill, stop, backdrop, peek, active: () => !!g && !g.paused };
 })();

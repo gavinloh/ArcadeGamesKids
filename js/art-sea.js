@@ -497,13 +497,13 @@
   // The Ocean Rescue poster on the arcade menu.
   Art.POSTERS.sea = (c, w, h) => {
     const m = Math.min(w, h * 1.3), first = SEA_MISSIONS[1];
-    const flat = w > h * 1.1;
+    const flat = w > h * 1.1, low = h < 260, tiny = low && w < 330;
     Art.water(c, w, h, ['#45c8de', '#0f86ad', '#0a4f80']);
     c.globalAlpha = 0.35;
     Art.pic(c, 'whale', w * 0.2, h * 0.2, m * 0.17);
     c.globalAlpha = 1;
     Art.seabed(c, w, h, first, m * 0.13, m * 0.1, 0.5, w * 0.6);
-    Art.sub(c, w * (flat ? 0.52 : 0.42), h * 0.4, m * 0.135, 1, -0.08, 0.1);
+    Art.sub(c, w * (tiny ? 0.45 : flat ? 0.52 : 0.42), h * (tiny ? 0.25 : low ? 0.32 : 0.4), m * 0.135, 1, -0.08, 0.1);
     Art.pic(c, 'turtle', w * 0.83, h * (flat ? 0.56 : 0.6), m * 0.12, 0.4);
     Art.pic(c, 'clownfish', w * (flat ? 0.68 : 0.72), h * (flat ? 0.76 : 0.75), m * 0.055, 0);
     at(c, w * 0.79, h * 0.2, m * 0.055, 0.5, () => PIC.bottle(c));

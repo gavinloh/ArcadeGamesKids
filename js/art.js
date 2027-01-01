@@ -643,7 +643,8 @@ const Art = (() => {
     starfield(c, w, h, 70);
     const m = Math.min(w, h * 1.3);
     const flat = w > h * 1.1; // a low, wide poster: keep everything clear of the title
-    const sx = w * (flat ? 0.45 : 0.38), sy = h * (flat ? 0.36 : 0.45);
+    const low = h < 300, tiny = low && w < 330;
+    const sx = w * (tiny ? 0.5 : flat ? 0.45 : 0.38), sy = h * (tiny ? 0.24 : low ? 0.29 : flat ? 0.36 : 0.45);
     planet(c, 'moon', w * 0.13, h * 0.2, m * 0.075);
     planet(c, 'earth', w * 0.97, h * 1.06, m * 0.5);
     c.save();
@@ -653,8 +654,8 @@ const Art = (() => {
     c.restore();
     ship(c, sx, sy, m * 0.105, 0.95, 0.3);
     rock(c, w * 0.9, h * 0.13, m * 0.085, 0.5, 0, MISSIONS[0].rock);
-    alien(c, w * (flat ? 0.69 : 0.62), h * 0.16, m * 0.062, 1, 0.4, true);
-    if (!flat || w > 340) alien(c, w * (flat ? 0.27 : 0.12), h * (flat ? 0.34 : 0.4), m * 0.05, 0, 1, false);
+    if (!tiny) alien(c, w * (flat ? 0.69 : 0.62), h * 0.16, m * 0.062, 1, 0.4, true);
+    if (!low) alien(c, w * (flat ? 0.27 : 0.12), h * (flat ? 0.34 : 0.4), m * 0.05, 0, 1, false);
   }
 
   const POSTERS = { space: poster };
