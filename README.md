@@ -1,10 +1,10 @@
 # Arcade Explorers
 
-**Educational arcade games for children under 10. Learn about space, the ocean and numbers by playing.**
+**Educational arcade games for children under 10. Learn about space, the ocean, numbers and plants by playing.**
 
 **Play now: https://gavinloh.github.io/ArcadeGamesKids/**
 
-Arcade Explorers turns screen time into discovery. Children fly a rocket past the planets steer a submarine through the sea or pop bubbles to solve number puzzles, and learn something real on every trip: why Mars is red, why we need the Sun, how many hearts an octopus has, and why plastic bags are dangerous for turtles.
+Arcade Explorers turns screen time into discovery. Children fly a rocket past the planets, steer a submarine through the sea, pop bubbles to solve number puzzles or grow a plant from a seed, and learn something real on every trip: why Mars is red, why we need the Sun, how many hearts an octopus has, and why plastic bags are dangerous for turtles.
 
 It is free and runs in the browser on phones and tablets, held upright or sideways. There is nothing to install.
 
@@ -15,7 +15,7 @@ Every mission follows the same four steps, so children soon know what to expect:
 1. **Listen to the story.** A short introduction says where they are going and who needs help.
 2. **Discover three facts.** Children catch a fact star or meet an animal. The obstacles clear away while the fact is on screen, so there is time to read or listen.
 3. **Answer one picture question.** It checks something they can learn in the mission. A wrong answer gets "Good try! Have another look", and they can try again.
-4. **Earn a sticker.** There are 18 to collect. Tapping one in the sticker book plays its facts again, which helps children remember them.
+4. **Earn a sticker.** There are 24 to collect. Tapping one in the sticker book plays its facts again, which helps children remember them.
 
 ## The games
 
@@ -60,12 +60,25 @@ Read or listen to a number puzzle, then tap the bubble with the answer. Each mis
 
 For Little Explorers, every answer is 10 or less. Number Captains add and take away with numbers up to 19, and compare numbers up to 99.
 
-**Coming soon:** Garden Catch (grow a plant) and Dino Dash (meet dinosaurs).
+### Garden Catch: help plants grow
+
+Slide the smiling flowerpot to catch what the plant needs, and dodge the litter. A card shows what is still needed, and the plant grows taller from seed to flower or fruit. Each plant needs something different, so children learn by playing that not all plants are the same.
+
+| Mission | What it needs | What children discover |
+|---|---|---|
+| Sunflower | Lots of sunlight | Seeds need water to wake up, and leaves make food from sunlight, water and air |
+| Carrot | Water and good soil | A carrot is a root. Children watch it grow through a glass pot |
+| Strawberry | Sunlight | Flowers come first, and bees help them turn into fruit |
+| Cactus | Lots of sunlight, very little water | It keeps water in its stem, and its spines are special leaves |
+| Rice | Lots and lots of water | It often grows in flooded fields, and every grain is a seed |
+| Apple tree | A bit of everything | It starts as a tiny pip, and trees help to clean the air |
+
+**Coming soon:** Dino Dash (meet dinosaurs).
 
 ## Skills children practise
 
 - **Maths:** counting, comparing, adding, taking away and counting in steps
-- **Science:** planets, the Sun, sea animals and where they live
+- **Science:** planets, the Sun, sea animals, and what plants need to grow
 - **Caring for nature:** protecting Earth, keeping litter out of the sea and giving animals space
 - **Listening and early reading:** short, simple sentences that can be read aloud
 - **Memory and thinking:** remembering a fact and using it to answer a question
@@ -87,7 +100,7 @@ For Little Explorers, every answer is 10 or less. Number Captains add and take a
 - **Sound is up to you.** Music and the reading voice can each be turned off.
 - **It works offline** after the first visit, and can be added to the home screen.
 
-Questions to ask after playing: *Why is Mars red? What does the Sun do for us? Why should we put our litter in the bin?*
+Questions to ask after playing: *Why is Mars red? What does the Sun do for us? Why should we put our litter in the bin? What does a cactus need that rice does not?*
 
 ## For developers
 
@@ -103,12 +116,12 @@ Steer with a finger, the mouse, the arrow keys or WASD. Press P or Escape to pau
 
 | File | What it holds |
 |---|---|
-| `js/data.js`, `js/data-sea.js`, `js/data-numbers.js` | Facts, stories and quiz questions for each game |
+| `js/data.js`, `js/data-sea.js`, `js/data-numbers.js`, `js/data-garden.js` | Facts, stories and quiz questions for each game |
 | `js/games.js` | The list of games and the words on their screens. Add new games here |
-| `js/art.js`, `js/art-sea.js`, `js/art-numbers.js` | Every drawing |
+| `js/art.js`, `js/art-sea.js`, `js/art-numbers.js`, `js/art-garden.js` | Every drawing |
 | `js/sound.js` | Saved progress, sounds, music, read-aloud voice |
 | `js/engine.js` | What the games share: steering, rotation, shields, facts, game loop |
-| `js/space.js`, `js/sea.js`, `js/numbers.js` | Each game's rules, obstacles and difficulty settings (`tune`) |
+| `js/space.js`, `js/sea.js`, `js/numbers.js`, `js/garden.js` | Each game's rules, obstacles and difficulty settings (`tune`) |
 | `js/main.js` | Menus, quiz and stickers |
 | `sw.js` | Offline support. Add new files to its list, and change the `CACHE` name when you release |
 
