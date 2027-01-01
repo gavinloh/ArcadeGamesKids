@@ -1,29 +1,89 @@
 # Arcade Explorers
 
-Educational arcade games for children under 10. Children learn about space and the ocean by playing: every mission teaches three short facts, then checks what they remember with one picture question.
+**Educational arcade games for children under 10. Learn about space and the ocean by playing.**
 
-- **Made for young learners:** two levels (ages 4 to 6 and 7 to 9), short sentences, and facts read aloud for children who cannot read yet.
-- **Kind by design:** no violence and no "game over". A wrong answer gets "Good try! Have another look."
-- **Safe:** no ads, no accounts and no data collection. Stickers and settings are saved on the device only.
-- **Easy to play:** runs in the browser on phones and tablets, held upright or sideways, and works offline after the first visit.
+**Play now: https://gavinloh.github.io/ArcadeGamesKids/**
 
-## Games
+Arcade Explorers turns screen time into discovery. Children fly a rocket past the planets or steer a submarine through the sea, and learn something real on every trip: why Mars is red, why we need the Sun, how many hearts an octopus has, and why plastic bags are dangerous for turtles.
 
-**Earth Defenders** (ready): steer a rocket, clear space rocks and send cheeky aliens home in bubbles. Each mission (Earth, Mars, Jupiter, Saturn, Pluto, the Sun) has three fact stars, one picture question and a planet sticker. There are two levels: Little Explorer (ages 4 to 6) and Space Captain (ages 7 to 9).
+It is free and runs in the browser on phones and tablets, held upright or sideways. There is nothing to install.
 
-**Ocean Rescue** (ready): steer a submarine, pick up litter so the water turns clear, and help sea animals, who then swim along with you. Nothing is shot at; jellyfish and pufferfish just need space. Missions: turtle, clownfish, octopus, dolphin, blue whale and anglerfish, each with three facts, one picture question and a sticker.
+## How children learn
 
-**Coming soon:** Garden Catch, Number Pop, Dino Dash.
+Every mission follows the same four steps, so children soon know what to expect:
 
-## Run it
+1. **Listen to the story.** A short introduction says where they are going and who needs help.
+2. **Discover three facts.** Children catch a fact star or meet an animal. The obstacles clear away while the fact is on screen, so there is time to read or listen.
+3. **Answer one picture question.** It checks something they can learn in the mission. A wrong answer gets "Good try! Have another look", and they can try again.
+4. **Earn a sticker.** There are 12 to collect. Tapping one in the sticker book plays its facts again, which helps children remember them.
 
-There is nothing to install or build. Serve the folder and open http://localhost:8000:
+## The games
+
+### Earth Defenders: explore space
+
+Protect our beautiful Earth! Steer a rocket, clear space rocks and send cheeky aliens home in bubbles.
+
+| Mission | What children discover |
+|---|---|
+| Earth | Our home is the only place we know with living things. Most of it is covered by water, and its air lets us breathe |
+| Mars | Its dust is rusty, which makes it red. It has the tallest volcano we know, and robots called rovers explore it |
+| Jupiter | The biggest planet is made mostly of gas, with a giant storm wider than Earth |
+| Saturn | Its rings are pieces of ice and rock, from as tiny as sand to as big as a house |
+| Pluto | A freezing dwarf planet, smaller than our Moon, with a giant heart shape made of ice |
+| The Sun | Our closest star keeps Earth warm and helps plants grow. Children also learn never to look straight at it |
+
+### Ocean Rescue: care for the sea
+
+Steer a submarine and pick up litter. The water starts murky and turns clear as children clean it. The animals they help swim along beside them.
+
+| Mission | What children discover |
+|---|---|
+| Turtle | Turtles hatch on the beach, and can mistake plastic bags for jellyfish |
+| Clownfish | Clownfish live safely in sea anemones, and coral is made by tiny animals |
+| Octopus | It has eight arms, three hearts and blue blood, and changes colour to hide |
+| Dolphin | Dolphins are mammals like us. They breathe air and talk with whistles and clicks |
+| Blue whale | The biggest animal we know of eats tiny krill, and its songs travel a long way |
+| Anglerfish | Sunlight cannot reach the deep sea, so many animals there make their own light |
+
+**Coming soon:** Garden Catch (grow a plant), Number Pop (count and add) and Dino Dash (meet dinosaurs).
+
+## Skills children practise
+
+- **Science:** planets, the Sun, sea animals and where they live
+- **Caring for nature:** protecting Earth, keeping litter out of the sea and giving animals space
+- **Listening and early reading:** short, simple sentences that can be read aloud
+- **Memory and thinking:** remembering a fact and using it to answer a question
+- **Hand and eye coordination:** steering with one finger
+
+## Two levels
+
+| Level | Ages | What is different |
+|---|---|---|
+| Little Explorer | 4 to 6 | Slower, with more shields and simple questions |
+| Captain | 7 to 9 | Faster, with harder questions and an extra fact after each mission |
+
+## For parents and teachers
+
+- **Children who cannot read yet can play.** Stories, facts and questions are read aloud on devices that have a voice, and every answer has a picture.
+- **It is kind.** There is no "game over". When the shields run out, the ship takes a little rest and carries on from the same place. Aliens float home in bubbles and sea animals are never hurt.
+- **Missions are short,** at about one to two minutes each.
+- **It is private.** There are no ads, no purchases, no accounts and no data collection. Stickers and settings are saved only on the device.
+- **Sound is up to you.** Music and the reading voice can each be turned off.
+- **It works offline** after the first visit, and can be added to the home screen.
+
+Questions to ask after playing: *Why is Mars red? What does the Sun do for us? Why should we put our litter in the bin?*
+
+## For developers
+
+### Run it
+
+This is plain HTML, CSS and JavaScript, with nothing to build. Serve the folder and open http://localhost:8000:
 
     python3 -m http.server 8000
 
 Steer with a finger, the mouse, the arrow keys or WASD. Press P or Escape to pause.
 
-## Where things are
+### Where things are
 
 | File | What it holds |
 |---|---|
