@@ -5,7 +5,8 @@
   const icon = (id) => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
 
   let screen = 'home';
-  let mission = MISSIONS[0];
+  let game = GAMES.space;
+  let mission = game.missions[0];
   let quizTries = 0;
   let toSay = '';
   let bannerTimer = 0;
@@ -21,7 +22,7 @@
     clearTimeout(bannerTimer);
     document.body.dataset.screen = id;
     $('hud').hidden = id !== 'play';
-    if (id !== 'play') Defenders.backdrop();
+    if (id !== 'play') Engine.backdrop(game.rules);
     const el = $(id);
     if (el) el.scrollTop = 0;
     paintAll();
@@ -36,49 +37,53 @@
   // ---------- menus ----------
   function home() {
     Voice.stop();
-    Defenders.stop();
+    Engine.stop();
     show('home');
   }
   function missions() {
     Voice.stop();
-    Defenders.stop();
+    Engine.stop();
     const got = stickers();
-    const next = MISSIONS.find((m) => !got[m.id]);
-    $('planets').innerHTML = MISSIONS.map((m) => `
+    const next = game.missions.find((m) => !got[m.id]);
+    $('missions-title').textContent = game.pick;
+    $('planets').innerHTML = game.missions.map((m) => `
       <button data-mission="${m.id}" class="${m === next ? 'next' : ''}">
-        ${art(`planet:${m.id}`)}
+        ${art(m.art)}
         <span>${m.name}</span>
         ${got[m.id] ? `<i class="done" role="img" aria-label="Sticker earned">${icon('star')}</i>` : ''}
       </button>`).join('');
     const level = Store.get('level');
-    for (const b of document.querySelectorAll('[data-level]')) b.setAttribute('aria-pressed', b.dataset.level === level);
+    $('levels').innerHTML = Object.entries(LEVELS).map(([id, l]) => `<button data-level="${id}" aria-pressed="${id === level}"><b>${id === 'captain' ? game.captain : l.name}</b><span>${l.ages}</span></button>`).join('');
     show('missions');
   }
   function brief(id) {
-    mission = MISSIONS.find((m) => m.id === id);
-    $('brief-art').innerHTML = art(`planet:${mission.id}`, mission.name);
+    mission = game.missions.find((m) => m.id === id);
+    $('brief-art').innerHTML = art(mission.art, mission.name);
     $('brief-title').textContent = mission.title;
     $('brief-story').textContent = mission.story;
-    $('brief-catch').innerHTML = `<span>${art(mission.treasure)}Catch ${mission.treasureName}</span><span>${art('shape:star')}Find 3 fact stars</span>`;
+    $('brief-catch').innerHTML = game.goals(mission).map(([p, words]) => `<span>${art(p)}${words}</span>`).join('');
     show('brief');
     read(`${mission.title}. ${mission.story}`);
   }
   function stickerBook() {
     Voice.stop();
     const got = stickers();
-    const n = MISSIONS.filter((m) => got[m.id]).length;
-    $('book-count').textContent = n === 6
-      ? 'You found all 6 stickers. You are a true Earth Defender!'
-      : `You have ${n} of 6 stickers. Tap one to hear its facts.`;
-    $('book').innerHTML = MISSIONS.map((m) => got[m.id]
-      ? `<button data-facts="${m.id}" class="sticker">${art(`planet:${m.id}`)}<span>${m.name}</span></button>`
-      : `<div class="sticker empty">${art(`planet:${m.id}`)}<span>${m.name}</span></div>`).join('');
+    const every = Object.values(GAMES).flatMap((x) => x.missions);
+    const n = every.filter((m) => got[m.id]).length;
+    $('book-count').textContent = n === every.length
+      ? `You found all ${n} stickers. You are a true explorer!`
+      : `You have ${n} of ${every.length} stickers. Tap one to hear its facts.`;
+    // the game you came from is first
+    const order = Object.values(GAMES).sort((a, b) => (b === game) - (a === game));
+    $('book').innerHTML = order.map((x) => `<h3>${x.name}</h3><div>${x.missions.map((m) => got[m.id]
+      ? `<button data-facts="${m.id}" class="sticker">${art(m.art)}<span>${m.name}</span></button>`
+      : `<div class="sticker empty">${art(m.art)}<span>${m.name}</span></div>`).join('')}</div>`).join('');
     $('book-facts').hidden = true;
     show('stickers');
   }
   function bookFacts(id) {
-    const m = MISSIONS.find((x) => x.id === id);
-    const facts = [...m.facts, m.bonus, ...(m.safety ? [m.safety] : [])];
+    const m = Object.values(GAMES).flatMap((x) => x.missions).find((x) => x.id === id);
+    const facts = [...m.facts, m.bonus, ...(m.tip ? [m.tip] : [])];
     $('book-facts').innerHTML = `<h3>${m.name}</h3><ul>${facts.map((f) => `<li>${f}</li>`).join('')}</ul>
       <button class="soft" data-do="listen">${icon('voice')}Listen again</button>`;
     $('book-facts').hidden = false;
@@ -89,12 +94,17 @@
   // ---------- flying ----------
   function play() {
     Voice.stop();
-    $('hud-treasure-art').innerHTML = art(mission.treasure);
-    $('hud-planet').innerHTML = art(`planet:${mission.id}`);
+    $('hud-treasure-art').innerHTML = art(game.icon(mission));
+    $('hud-planet').innerHTML = art(mission.art);
+    $('hint').textContent = game.hint;
+    $('resume-words').textContent = game.resume;
+    $('rest-title').textContent = game.rest;
+    $('again-words').textContent = game.again;
+    $('rest-other').textContent = game.other;
     $('fact').hidden = true;
     $('hint').hidden = false;
     show('play');
-    Defenders.start(mission, Store.get('level'), {
+    Engine.start(game.rules, mission, Store.get('level'), {
       moved: () => { $('hint').hidden = true; },
       hearts(n, max) {
         $('hearts').innerHTML = Array.from({ length: max }, (_, i) => `<svg class="${i < n ? '' : 'off'}" aria-hidden="true"><use href="#i-heart"/></svg>`).join('');
@@ -105,7 +115,7 @@
       fact(text, n, low) {
         $('fact').classList.toggle('low', low);
         $('hint').hidden = true;
-        $('fact-n').textContent = `Fact star ${n} of 3`;
+        $('fact-n').textContent = game.fact(n);
         $('fact-text').textContent = text;
         $('fact').hidden = false;
         clearTimeout(bannerTimer);
@@ -117,14 +127,14 @@
         $('fact').hidden = true;
         $('rest').hidden = false;
         $('rest').querySelector('button').focus();
-        read('Your ship needs a little rest. Ready to fly again?');
+        read(`${game.rest}. Ready to go again?`);
       },
       finish: quiz,
     });
   }
   function pause() {
-    if (screen !== 'play' || !Defenders.active()) return;
-    Defenders.pause();
+    if (screen !== 'play' || !Engine.active()) return;
+    Engine.pause();
     clearTimeout(bannerTimer);
     Voice.stop();
     $('paused').hidden = false;
@@ -132,7 +142,7 @@
   }
   function resume() {
     $('paused').hidden = true;
-    Defenders.resume();
+    Engine.resume();
   }
 
   // ---------- quiz and sticker ----------
@@ -140,7 +150,7 @@
   function quiz(treasure) {
     caught = treasure;
     quizTries = 0;
-    Defenders.stop();
+    Engine.stop();
     const q = mission.quiz[Store.get('level')];
     const order = q.options.map((o, i) => ({ o, right: i === 0 }));
     for (let i = order.length - 1; i > 0; i--) {
@@ -166,22 +176,23 @@
     const q = mission.quiz[level];
     const first = !stickers()[mission.id];
     Store.set('stickers', { ...stickers(), [mission.id]: true });
-    const all = MISSIONS.every((m) => stickers()[m.id]);
+    const all = game.missions.every((m) => stickers()[m.id]);
     Sound.win();
-    $('win-title').textContent = first ? 'You won a sticker!' : 'Great flying!';
-    $('win-art').innerHTML = art(`planet:${mission.id}`, `${mission.name} sticker`);
+    $('win-title').textContent = first ? 'You won a sticker!' : game.great;
+    $('win-art').innerHTML = art(mission.art, `${mission.name} sticker`);
     $('win-yes').textContent = q.yes;
-    $('win-count').innerHTML = `<span>${art(mission.treasure)}You caught ${caught} ${caught === 1 ? mission.treasureName.replace(/s$/, '') : mission.treasureName}</span>`;
-    const extra = [level === 'captain' ? mission.bonus : '', mission.safety || ''].filter(Boolean);
+    $('win-count').innerHTML = `<span>${art(game.icon(mission))}${game.score(caught, mission)}</span>`;
+    const extra = [level === 'captain' ? mission.bonus : '', mission.tip || ''].filter(Boolean);
     $('win-extra').innerHTML = extra.map((t) => `<p>${t}</p>`).join('');
     $('win-extra').hidden = !extra.length;
-    const nextUp = MISSIONS[(MISSIONS.indexOf(mission) + 1) % MISSIONS.length];
-    $('win-next').innerHTML = all && first ? 'See all my stickers' : `Fly to ${nextUp.id === 'sun' ? 'the Sun' : nextUp.name}`;
+    const nextUp = game.missions[(game.missions.indexOf(mission) + 1) % game.missions.length];
+    $('win-next').innerHTML = all && first ? 'See all my stickers' : game.next(nextUp);
     $('win-next').dataset.do = all && first ? 'stickers' : 'next';
     $('win-next').dataset.next = nextUp.id;
+    $('win-all').textContent = game.all;
     show('win');
     confetti();
-    read([q.yes, first ? 'You won a sticker!' : 'Great flying!', ...extra].join(' '));
+    read([q.yes, first ? 'You won a sticker!' : game.great, ...extra].join(' '));
   }
   function confetti() {
     const colors = ['#ffcf3f', '#f2553d', '#57d6b4', '#ff8fc0', '#ffffff'];
@@ -204,7 +215,7 @@
     stickers: stickerBook,
     listen: () => read(toSay, true),
     'listen-brief': () => read(`${mission.title}. ${mission.story}`, true),
-    again: () => { $('rest').hidden = true; Voice.stop(); Defenders.refill(); },
+    again: () => { $('rest').hidden = true; Voice.stop(); Engine.refill(); },
     next: (b) => brief(b.dataset.next),
   };
   document.addEventListener('click', (e) => {
@@ -223,8 +234,9 @@
     if (b.dataset.level) {
       Store.set('level', b.dataset.level);
       for (const x of document.querySelectorAll('[data-level]')) x.setAttribute('aria-pressed', x === b);
-      return read(LEVELS[b.dataset.level].name);
+      return read(b.querySelector('b').textContent);
     }
+    if (b.dataset.game) { game = GAMES[b.dataset.game]; return missions(); }
     if (b.dataset.mission) return brief(b.dataset.mission);
     if (b.dataset.facts) return bookFacts(b.dataset.facts);
     ACTIONS[b.dataset.do]?.(b);
@@ -246,14 +258,18 @@
 
   // ---------- start ----------
   $('coming').innerHTML = COMING_NEXT.map((x) => `<li class="${x.pic}">${art(x.pic)}<div><b>${x.name}</b><span>${x.about}</span></div></li>`).join('');
-  $('levels').innerHTML = Object.entries(LEVELS).map(([id, l]) => `<button data-level="${id}"><b>${l.name}</b><span>${l.ages}</span></button>`).join('');
+  $('posters').innerHTML = Object.entries(GAMES).map(([id, x]) => `
+    <button class="poster" data-game="${id}" aria-label="Play ${x.name}. ${x.about}">
+      ${art(`poster:${id}`)}
+      <div><b>${x.name}</b><em>${icon('play')}Play</em></div>
+    </button>`).join('');
   toggles();
-  Defenders.setup();
+  Engine.setup();
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
-      if (screen !== 'play') Defenders.backdrop();
+      if (screen !== 'play') Engine.backdrop(game.rules);
       paintAll();
     }, 80);
   });

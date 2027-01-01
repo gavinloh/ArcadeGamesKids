@@ -60,7 +60,8 @@ header { display: flex; align-items: center; gap: 12px; }
 header h1, header h2 { flex: 1; }
 
 /* arcade menu */
-.shelf { flex: 1 0 auto !important; display: grid; gap: clamp(14px, 3vmin, 28px); grid-template-rows: minmax(300px, 1fr) auto; }
+.shelf { flex: 1 0 auto !important; display: grid; gap: clamp(14px, 3vmin, 28px); grid-template-rows: 1fr auto; }
+#posters { display: grid; grid-auto-rows: minmax(210px, 1fr); gap: clamp(14px, 3vmin, 28px); }
 .poster { position: relative; overflow: hidden; padding: 0; border-radius: 32px; background: var(--space); color: #fff; text-align: left; box-shadow: 0 7px 0 #b57e00; }
 .poster:active { transform: translateY(3px); box-shadow: 0 4px 0 #b57e00; }
 .poster canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -69,12 +70,11 @@ header h1, header h2 { flex: 1; }
 .poster em { font-style: normal; font-weight: 600; font-size: 22px; display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 10px 26px 10px 20px; border-radius: 99px; background: #d93a26; }
 .poster em svg { width: 24px; height: 24px; }
 #home h2 { font-size: 22px; margin-bottom: 10px; }
-#coming { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-#coming li { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 22px; color: #fff; }
-#coming canvas { flex: none; width: 64px; height: 64px; }
+#coming { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#coming li { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 10px 6px; border-radius: 22px; color: #fff; }
+#coming canvas { width: 56px; height: 56px; }
 #coming b { display: block; font-weight: 600; line-height: 1.15; }
 #coming span { font-size: 15px; line-height: 1.2; display: block; }
-.submarine { background: #0b6a94; }
 .garden { background: #24723f; }
 .numbers { background: #7a2d78; }
 .dino { background: #a8431c; }
@@ -125,7 +125,8 @@ header h1, header h2 { flex: 1; }
 #answers button:disabled { opacity: .4; }
 
 /* sticker book */
-#book { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; }
+#book h3 { font-size: 24px; margin: 6px 0 10px; }
+#book > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 18px; }
 .sticker { display: grid; justify-items: center; gap: 4px; padding: 14px 8px; border-radius: 26px; background: #fff; font-weight: 600; font-size: 19px; }
 .sticker canvas { width: min(26vw, 130px); aspect-ratio: 1; }
 .empty { background: #f0b91f; }
@@ -164,11 +165,9 @@ header h1, header h2 { flex: 1; }
 
 /* held sideways */
 @media (orientation: landscape) {
-  .shelf { grid-template: minmax(230px, 1fr) / minmax(0, 1.5fr) minmax(0, 1fr); }
-  #home section { display: flex; flex-direction: column; }
-  #coming { flex: 1; }
-  #coming li { flex-direction: column; justify-content: center; text-align: center; gap: 4px; padding: 8px; }
-  #coming canvas { width: min(18vh, 130px); height: min(18vh, 130px); }
+  #posters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #coming li { display: flex; justify-content: center; align-items: center; text-align: left; gap: 12px; }
+  #coming canvas { width: min(13vh, 84px); height: min(13vh, 84px); }
   #planets { grid-template-columns: repeat(6, minmax(0, 1fr)); align-content: center; }
   #planets button:nth-child(even) { translate: 0 min(7vh, 60px); }
   #planets button:nth-child(odd) { translate: 0 max(-4vh, -40px); }
@@ -188,10 +187,13 @@ header h1, header h2 { flex: 1; }
 /* phones held sideways have little height */
 @media (orientation: landscape) and (max-height: 480px) {
   #coming span { display: none; }
-  #coming b { font-size: 15px; }
-  #home h2 { font-size: 18px; margin-bottom: 6px; }
-  #coming { gap: 8px; }
-  #coming canvas { width: 62px; height: 62px; }
+  #coming b { font-size: 16px; }
+  #home h2 { display: none; }
+  #home { gap: 10px; }
+  .shelf { gap: 16px; }
+  #posters { grid-auto-rows: minmax(190px, 1fr); }
+  #coming li { padding: 4px 8px; border-radius: 18px; }
+  #coming canvas { width: 46px; height: 46px; }
   #brief > header { position: absolute; width: auto; z-index: 1; }
   #levels button { padding: 5px 12px; }
   #fact { padding: 8px 18px; }
@@ -205,9 +207,8 @@ header h1, header h2 { flex: 1; }
 }
 /* tablets held upright */
 @media (orientation: portrait) and (min-width: 700px) {
-  #coming { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  #coming li { flex-direction: column; text-align: center; padding: 16px 8px; }
-  #coming canvas { width: 104px; height: 104px; }
+  #coming li { padding: 16px 8px; }
+  #coming canvas { width: 96px; height: 96px; }
   #planets button { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -633,7 +633,7 @@ const Art = (() => {
     c.globalAlpha = 1;
   }
 
-  // The Earth Defenders poster on the arcade menu.
+  // The Earth Defenders poster on the arcade menu. Other games add theirs to POSTERS.
   function poster(c, w, h) {
     const g = c.createLinearGradient(0, 0, 0, h);
     g.addColorStop(0, '#131a6b');
@@ -654,8 +654,10 @@ const Art = (() => {
     ship(c, sx, sy, m * 0.105, 0.95, 0.3);
     rock(c, w * 0.9, h * 0.13, m * 0.085, 0.5, 0, MISSIONS[0].rock);
     alien(c, w * (flat ? 0.69 : 0.62), h * 0.16, m * 0.062, 1, 0.4, true);
-    alien(c, w * (flat ? 0.27 : 0.12), h * (flat ? 0.34 : 0.4), m * 0.05, 0, 1, false);
+    if (!flat || w > 340) alien(c, w * (flat ? 0.27 : 0.12), h * (flat ? 0.34 : 0.4), m * 0.05, 0, 1, false);
   }
+
+  const POSTERS = { space: poster };
 
   // Paint a picture by name into a <canvas data-pic="...">.
   function paint(el) {
@@ -668,7 +670,7 @@ const Art = (() => {
     c.scale(d, d);
     const [name, arg, scale] = el.dataset.pic.split(':');
     const r = Math.min(w, h) / 2;
-    if (name === 'poster') return poster(c, w, h);
+    if (name === 'poster') return POSTERS[arg](c, w, h);
     if (name === 'planet') return planet(c, arg, w / 2, h / 2, ((r * 0.95) / (REACH[arg] || 1)) * (Number(scale) || 1));
     if (name === 'paint') return at(c, w / 2, h / 2, r * 0.9, 0, () => blob(c, [[-0.2, -1.1], [0.5, -0.8], [1.1, -0.6], [0.8, 0], [1.1, 0.6], [0.3, 0.8], [-0.2, 1.1], [-0.7, 0.7], [-1.1, 0.4], [-0.8, -0.2], [-0.9, -0.9]], arg));
     if (name === 'shape') {
@@ -678,8 +680,8 @@ const Art = (() => {
         if (arg === 'square') box(c, -0.75, -0.75, 1.5, 1.5, 0.12, '#2f8fe8');
       });
     }
-    pic(c, name, w / 2, h / 2, r * 0.88);
+    pic(c, name, w / 2, h / 2, r * 0.88 * (Number(scale) || 1), arg);
   }
 
-  return { TAU, circle, oval, box, line, planet, planetFast, ship, alien, rock, factStar, pic, starPath, starfield, paint };
+  return { TAU, PIC, POSTERS, circle, oval, blob, poly, box, line, at, planet, planetFast, ship, alien, rock, factStar, pic, starPath, starfield, paint };
 })();

@@ -1,14 +1,15 @@
-// All the words children read or hear live in this file, so they are easy to change.
+// The words for Earth Defenders, and the two levels. Ocean Rescue's words are in data-sea.js.
 // "pic" values are names of drawings in js/art.js.
 
 const LEVELS = {
   little: { name: 'Little Explorer', ages: 'Ages 4 to 6' },
-  captain: { name: 'Space Captain', ages: 'Ages 7 to 9' },
+  captain: { name: 'Captain', ages: 'Ages 7 to 9' },
 };
 
 const MISSIONS = [
   {
     id: 'earth',
+    art: 'planet:earth',
     name: 'Earth',
     title: 'Protect our beautiful Earth',
     story: 'Space rocks are flying at our home! Clear them away and send the cheeky aliens home in bubbles.',
@@ -37,6 +38,7 @@ const MISSIONS = [
   },
   {
     id: 'mars',
+    art: 'planet:mars',
     name: 'Mars',
     title: 'Visit the Red Planet',
     story: 'Fly through the red dust to Mars. Can you find out why it is red?',
@@ -65,6 +67,7 @@ const MISSIONS = [
   },
   {
     id: 'jupiter',
+    art: 'planet:jupiter',
     name: 'Jupiter',
     title: 'Meet the biggest planet',
     story: 'Hold on tight! It is windy near giant Jupiter, so the rocks sway from side to side.',
@@ -93,6 +96,7 @@ const MISSIONS = [
   },
   {
     id: 'saturn',
+    art: 'planet:saturn',
     name: 'Saturn',
     title: 'Fly to the amazing rings',
     story: 'Saturn’s rings are ahead! Blast a path through the rows of ice.',
@@ -121,6 +125,7 @@ const MISSIONS = [
   },
   {
     id: 'pluto',
+    art: 'planet:pluto',
     name: 'Pluto',
     title: 'Explore tiny, icy Pluto',
     story: 'Brrr! Pluto is far, far away. Fly through the snow to find its secret shape.',
@@ -149,6 +154,7 @@ const MISSIONS = [
   },
   {
     id: 'sun',
+    art: 'planet:sun',
     name: 'The Sun',
     title: 'Discover our star, the Sun',
     story: 'Catch the sunbeams to help your little plant grow. Then find out why we need the Sun.',
@@ -162,7 +168,7 @@ const MISSIONS = [
       'The Sun keeps Earth warm. Without it, our home would freeze!',
     ],
     bonus: 'Sunlight takes about 8 minutes to travel to Earth!',
-    safety: 'Stay safe: never look straight at the Sun. It can hurt your eyes.',
+    tip: 'Stay safe: never look straight at the Sun. It can hurt your eyes.',
     quiz: {
       little: {
         q: 'What helps plants grow?',
@@ -179,7 +185,6 @@ const MISSIONS = [
 ];
 
 const COMING_NEXT = [
-  { pic: 'submarine', name: 'Ocean Rescue', about: 'Clean the sea' },
   { pic: 'garden', name: 'Garden Catch', about: 'Grow a plant' },
   { pic: 'numbers', name: 'Number Pop', about: 'Count and add' },
   { pic: 'dino', name: 'Dino Dash', about: 'Meet dinosaurs' },
