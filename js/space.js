@@ -1,10 +1,12 @@
 // Earth Defenders: fly a rocket, clear space rocks, and send aliens home in bubbles.
 const SpaceGame = {
+  // every: seconds between rocks or aliens, at the start and at the end of a mission.
   // rush: how much faster things fly by the end of a mission (0.25 is 25% faster).
-  // split: big rocks break into two small ones.
+  // split: how often a big rock breaks into two small ones (0 is never, 1 is always).
+  // sun: the settings for the last mission. Each mission from Earth on is a step closer.
   tune: {
-    little: { time: 50, every: [1.7, 1.2], speed: [0.15, 0.21], treasure: [1.5, 2.6], alien: 0.3, hearts: 5, shot: 15, reload: 0.3, grab: 1.7, big: 0.1, rush: 0, split: false },
-    captain: { time: 65, every: [0.85, 0.45], speed: [0.22, 0.36], treasure: [1.5, 2.6], alien: 0.4, hearts: 3, shot: 8, reload: 0.24, grab: 1.2, big: 0.35, rush: 0.25, split: true },
+    little: { time: 50, every: [1.7, 1.2], speed: [0.15, 0.21], treasure: [1.5, 2.6], alien: 0.3, hearts: 5, shot: 15, reload: 0.3, grab: 1.7, big: 0.1, rush: 0, split: 0 },
+    captain: { time: 65, every: [1.15, 0.75], speed: [0.22, 0.36], treasure: [1.5, 2.6], alien: 0.4, hearts: 3, shot: 8, reload: 0.24, grab: 1.2, big: 0.35, rush: 0, split: 0, sun: { every: [0.7, 0.36], rush: 0.35, split: 1 } },
   },
   range: [0.09, 0.62], // how far back and forward the ship may go
   agile: 11,
@@ -17,6 +19,12 @@ const SpaceGame = {
 
   begin(g) {
     g.shots = [];
+    const { sun, ...T } = g.T;
+    if (sun) {
+      const step = MISSIONS.indexOf(g.m) / (MISSIONS.length - 1); // Earth 0, the Sun 1
+      const mix = (a, b) => a + (b - a) * step;
+      g.T = { ...T, every: T.every.map((a, i) => mix(a, sun.every[i])), rush: mix(T.rush, sun.rush), split: mix(T.split, sun.split) };
+    }
     Object.assign(g.wait, { hazard: 1.6, shot: 0, row: 6 });
   },
 
@@ -35,6 +43,7 @@ const SpaceGame = {
     }
     if (g.m.id === 'saturn' && (w.row -= dt) <= 0) {
       w.row = g.level === 'little' ? 11 : 8;
+      if (g.level === 'captain') w.hazard += 1.4; // the row takes the place of some rocks
       const n = 6, hole = Math.floor(Math.random() * (n - 1));
       for (let i = 0; i < n; i++) {
         if (i === hole || i === hole + 1) continue;
@@ -68,7 +77,7 @@ const SpaceGame = {
       b.gone = true;
       if (--o.hp <= 0) {
         // never split right in front of the ship, where there is no time to dodge
-        if (o.big && g.T.split && o.v - g.ship.v > 0.25) {
+        if (o.big && Math.random() < g.T.split && o.v - g.ship.v > 0.25) {
           for (const du of [-0.09, 0.09]) E.add('rock', o.u + du * 0.4, { bad: true, v: o.v, r: 19 * S, speed: o.speed, du });
         }
         return this.remove(o, E);
