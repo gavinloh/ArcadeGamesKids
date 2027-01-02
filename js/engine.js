@@ -182,6 +182,17 @@ const Engine = (() => {
     keys.clear();
   }
 
+  // Make each mission a step harder than the one before. "last" in a game's settings holds
+  // the values for its last mission; the first mission keeps the normal ones.
+  function climb(missions) {
+    const { last: top, ...T } = g.T;
+    if (!top) return;
+    const step = missions.indexOf(g.m) / (missions.length - 1);
+    const mix = (a, b) => (Array.isArray(a) ? a.map((x, i) => mix(x, b[i])) : a + (b - a) * step);
+    for (const k of Object.keys(top)) T[k] = mix(T[k], top[k]);
+    g.T = T;
+  }
+
   // ---------- things on the path ----------
   // bad: bumps the ship. away: no longer a problem, leaving along the path at this speed.
   function add(type, u, extra = {}) {
@@ -419,7 +430,7 @@ const Engine = (() => {
     get wide() { return wide; }, get inset() { return inset; }, get calm() { return calm.matches; },
     // left and right on the keyboard, as -1, 0 or 1
     axis: () => [...keys].reduce((x, k) => x + KEYS[k][0], 0),
-    place, add, burst, bump, finish, rand, clamp, drawGift, drawShield,
+    place, add, burst, bump, climb, finish, rand, clamp, drawGift, drawShield,
   };
   return { setup, start, pause, resume, refill, stop, backdrop, peek, active: () => !!g && !g.paused };
 })();

@@ -2,9 +2,12 @@
 // at: jellyfish and pufferfish just need space. Held upright, litter sinks from above.
 // Held sideways, the submarine swims to the right.
 const SeaGame = {
+  // every: seconds between jellyfish or pufferfish, at the start and end of a mission.
+  // rush: how much faster they drift by the end (0.25 is 25% faster).
+  // last: the settings for the anglerfish. Each mission from the turtle on is a step closer.
   tune: {
-    little: { time: 50, every: [2.6, 1.9], speed: [0.13, 0.18], treasure: [0.9, 1.6], hearts: 5, grab: 1.6, clean: 20 },
-    captain: { time: 65, every: [1.7, 1.15], speed: [0.17, 0.26], treasure: [0.8, 1.4], hearts: 3, grab: 1.15, clean: 32 },
+    little: { time: 50, every: [2.6, 1.9], speed: [0.13, 0.18], treasure: [0.9, 1.6], hearts: 5, grab: 1.6, clean: 20, rush: 0 },
+    captain: { time: 65, every: [3.3, 2.4], speed: [0.16, 0.24], treasure: [0.8, 1.4], hearts: 3, grab: 1.15, clean: 32, rush: 0, last: { every: [1.8, 1.2], speed: [0.18, 0.28], rush: 0.25 } },
   },
   range: [0.2, 0.64],
   agile: 7, // a submarine glides, so it turns more softly than the rocket
@@ -18,7 +21,8 @@ const SeaGame = {
   // where rescued friends swim, next to and behind the submarine
   SPOTS: [[-0.17, -0.1], [0.17, -0.11], [0, -0.17]],
 
-  begin(g) {
+  begin(g, E) {
+    E.climb(SEA_MISSIONS);
     g.murk = 1; // dirty water, which clears as litter is picked up
     g.dir = 1;
     g.friends = [];
@@ -31,7 +35,7 @@ const SeaGame = {
     if (g.wait.hazard > 0) return;
     g.wait.hazard = (T.every[0] + (T.every[1] - T.every[0]) * g.p) * rand(0.8, 1.2);
     const jelly = Math.random() < 0.65;
-    add(jelly ? 'jelly' : 'puffer', rand(0.12, 0.88), { bad: true, r: (jelly ? 27 : 24) * S, sway: jelly ? 0.07 : 0.03 });
+    add(jelly ? 'jelly' : 'puffer', rand(0.12, 0.88), { bad: true, speed: rand(...T.speed) * (1 + T.rush * g.p), r: (jelly ? 27 : 24) * S, sway: jelly ? 0.07 : 0.03 });
   },
 
   // Sea animals are never hurt. They simply swim away.
