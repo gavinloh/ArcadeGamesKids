@@ -100,15 +100,18 @@ const GardenGame = (() => {
   }
 
   return {
+    // every: seconds between falling things. junk: how much of it is litter. wind: sway.
+    // last: the settings for the apple tree. Each plant from the sunflower on is a step closer.
     tune: {
       little: { every: 1, speed: [0.2, 0.27], junk: 0.24, hearts: 5, more: 1, help: 1, wind: 0 },
-      captain: { every: 0.64, speed: [0.3, 0.44], junk: 0.36, hearts: 3, more: 1.5, help: 0, wind: 0.07 },
+      captain: { every: 0.75, speed: [0.26, 0.37], junk: 0.27, hearts: 3, more: 1.5, help: 0, wind: 0.03, last: { every: 0.54, speed: [0.36, 0.52], junk: 0.48, wind: 0.1 } },
     },
     range: [0, 1],
     beat: 0.36,
     key: (m) => 2 - GARDEN_MISSIONS.indexOf(m),
 
-    begin(g) {
+    begin(g, E) {
+      E.climb(GARDEN_MISSIONS);
       Object.assign(g, { stage: 0, grow: 0, x: 0.5, tx: 0.5, lean: 0, cheer: 0, glow: {}, last: '' });
       Object.assign(g.wait, { drop: 1.2, gift: 14 });
       fill(g);
