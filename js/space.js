@@ -3,10 +3,10 @@ const SpaceGame = {
   // every: seconds between rocks or aliens, at the start and at the end of a mission.
   // rush: how much faster things fly by the end of a mission (0.25 is 25% faster).
   // split: how often a big rock breaks into two small ones (0 is never, 1 is always).
-  // sun: the settings for the last mission. Each mission from Earth on is a step closer.
+  // last: the settings for the Sun. Each mission from Earth on is a step closer to them.
   tune: {
     little: { time: 50, every: [1.7, 1.2], speed: [0.15, 0.21], treasure: [1.5, 2.6], alien: 0.3, hearts: 5, shot: 15, reload: 0.3, grab: 1.7, big: 0.1, rush: 0, split: 0 },
-    captain: { time: 65, every: [1.15, 0.75], speed: [0.22, 0.36], treasure: [1.5, 2.6], alien: 0.4, hearts: 3, shot: 8, reload: 0.24, grab: 1.2, big: 0.35, rush: 0, split: 0, sun: { every: [0.7, 0.36], rush: 0.35, split: 1 } },
+    captain: { time: 65, every: [1.15, 0.75], speed: [0.22, 0.36], treasure: [1.5, 2.6], alien: 0.4, hearts: 3, shot: 8, reload: 0.24, grab: 1.2, big: 0.35, rush: 0, split: 0, last: { every: [0.7, 0.36], rush: 0.35, split: 1 } },
   },
   range: [0.09, 0.62], // how far back and forward the ship may go
   agile: 11,
@@ -17,14 +17,9 @@ const SpaceGame = {
   beat: 0.3,
   key: (m) => MISSIONS.indexOf(m) - 2,
 
-  begin(g) {
+  begin(g, E) {
     g.shots = [];
-    const { sun, ...T } = g.T;
-    if (sun) {
-      const step = MISSIONS.indexOf(g.m) / (MISSIONS.length - 1); // Earth 0, the Sun 1
-      const mix = (a, b) => a + (b - a) * step;
-      g.T = { ...T, every: T.every.map((a, i) => mix(a, sun.every[i])), rush: mix(T.rush, sun.rush), split: mix(T.split, sun.split) };
-    }
+    E.climb(MISSIONS);
     Object.assign(g.wait, { hazard: 1.6, shot: 0, row: 6 });
   },
 
