@@ -102,6 +102,8 @@ Play as the dinosaur! It runs by itself, and children tap to jump over rocks, lo
 | Little Explorer | 4 to 6 | Slower, with more shields and simple questions |
 | Captain | 7 to 9 | Faster, with harder questions and an extra fact after each mission |
 
+In Earth Defenders, Space Captain missions get a little harder each time, from a gentle start at Earth to the biggest challenge at the Sun.
+
 ## For parents and teachers
 
 - **Children who cannot read yet can play.** Stories, facts and questions are read aloud on devices that have a voice, and every answer has a picture.
