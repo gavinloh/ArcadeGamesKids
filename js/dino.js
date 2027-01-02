@@ -12,6 +12,8 @@ const DinoGame = (() => {
     nest: [0.72, 0.36, 0.36],
     stump: [0.5, 0.66, 0.42],
   };
+  // in the air, only for Pteranodon at Captain level, and high enough to walk underneath
+  const CLOUD = { bad: true, bw: 0.8, bh: 0.42 };
   const SIZE = { diplodocus: 0.72, trex: 0.72, velociraptor: 0.66, pteranodon: 0.72 };
   const FOODS = ['leafy', 'meat', 'fish'];
 
@@ -42,9 +44,21 @@ const DinoGame = (() => {
       w.block = rand(...T.gap);
       const type = pick(g.level === 'captain' ? ['boulder', 'log', 'nest', 'stump'] : ['boulder', 'log', 'nest']);
       const [bw, bh] = BLOCKS[type];
+      if (g.m.flies && Math.random() < T.clouds) {
+        put(E, 'raincloud', rand(1.55, 2.6), { ...CLOUD, r: unit(E) * 0.5 });
+        return;
+      }
       put(E, type, 0, { bad: true, bw, bh });
+      if (g.m.flies) {
+        // a cloud above makes a gap to fly through
+        if (Math.random() < T.clouds / 2) put(E, 'raincloud', rand(2.35, 2.65), { ...CLOUD, r: unit(E) * 0.5 });
+      } else if (Math.random() < T.pairs) {
+        // a second, low one right behind it makes a wider jump
+        const next = pick(['log', 'nest']), [nw, nh] = BLOCKS[next];
+        put(E, next, 0, { bad: true, bw: nw, bh: nh, d: ahead(E) + (bw + nw) / 2 });
+      }
       // a snack above it makes the jump feel good
-      if (Math.random() < 0.55) put(E, g.m.food, 1.75);
+      if (!g.m.flies && Math.random() < 0.55) put(E, g.m.food, 1.75);
       w.food = Math.max(w.food, 0.7);
     } else if (w.food <= 0 && w.block > 0.6) {
       w.food = rand(1.2, 2.2);
@@ -109,16 +123,21 @@ const DinoGame = (() => {
   }
 
   return {
-    // up and g: how hard it jumps and falls. Little Explorers float a little longer.
+    // gap: seconds between things to jump. pairs: how often two come together.
+    // mix: how much food is the wrong kind. clouds: how often Pteranodon meets one.
+    // last: the settings for Pteranodon. Each animal from Triceratops on is a step closer.
+    // up and g: how hard it jumps and falls. Little Explorers float a little longer. For
+    // the last mission both grow, so jumps are as high but quicker, to match the speed.
     tune: {
-      little: { time: 45, speed: 2.5, up: 6.6, g: 12.6, gap: [2.5, 3.5], mix: 0, hearts: 5, reach: 0.85 },
-      captain: { time: 58, speed: 3.5, up: 7.2, g: 15, gap: [1.5, 2.5], mix: 0.35, hearts: 3, reach: 0.66 },
+      little: { time: 45, speed: 2.5, up: 6.6, g: 12.6, gap: [2.5, 3.5], pairs: 0, mix: 0, clouds: 0, hearts: 5, reach: 0.85 },
+      captain: { time: 58, speed: 3.1, up: 7.2, g: 15, gap: [1.9, 2.9], pairs: 0, mix: 0.2, clouds: 0.42, hearts: 3, reach: 0.66, last: { speed: 4, up: 9, g: 23.4, gap: [1.3, 2], pairs: 0.6, mix: 0.5 } },
     },
     range: [0, 1],
     beat: 0.27,
     key: (m) => DINO_MISSIONS.indexOf(m) - 4,
 
-    begin(g) {
+    begin(g, E) {
+      E.climb(DINO_MISSIONS);
       Object.assign(g, { run: 0, y: 0, vy: 0, jumps: 0, early: 0, yuck: 0, speed: g.T.speed });
       Object.assign(g.wait, { block: 2.2, food: 0.8, gift: 15 });
     },
@@ -180,7 +199,8 @@ const DinoGame = (() => {
         o.t += dt;
         o.d -= speed * dt;
         if (o.bad) {
-          if (Math.abs(o.d) < o.bw / 2 + 0.2 && g.y < o.bh * 0.72) {
+          const touch = o.type === 'raincloud' ? Math.abs(g.y + 0.55 - o.h) < o.bh : g.y < o.bh * 0.72;
+          if (Math.abs(o.d) < o.bw / 2 + 0.2 && touch) {
             E.bump(o);
             if (g.paused) return;
           }
@@ -204,7 +224,7 @@ const DinoGame = (() => {
       const P = unit(E);
       o.bad = false;
       o.gone = true;
-      E.burst(runX(E) + o.d * P, ground(E) - 0.3 * P, o.type === 'nest' ? ['#d3a25c', '#a8743c'] : ['#c9bdb5', '#a39a95', '#fff'], 10, 4);
+      E.burst(runX(E) + o.d * P, ground(E) - (o.h || 0.3) * P, o.type === 'nest' ? ['#d3a25c', '#a8743c'] : ['#c9bdb5', '#a39a95', '#fff'], 10, 4);
     },
 
     sky: (k, E) => Art.dinoSky(k, E.W, E.H, E.g.m.sky, ground(E)),
@@ -216,7 +236,8 @@ const DinoGame = (() => {
       for (const o of g.things) {
         if (o.gone) continue;
         const x = runX(E) + o.d * P, y = base - o.h * P;
-        if (o.bad) {
+        if (o.type === 'raincloud') Art.pic(c, o.type, x, y + Math.sin(o.t * 2) * 2, o.r, o.t);
+        else if (o.bad) {
           const r = BLOCKS[o.type][2] * P;
           Art.oval(c, x, base + P * 0.05, r * 1.1, P * 0.05, 'rgba(50,30,10,.25)');
           Art.pic(c, o.type, x, base - r * 0.94, r);
@@ -250,7 +271,7 @@ const DinoGame = (() => {
 
     // for tests
     peek: (g, E) => ({
-      kind: g.m.id, y: g.y, vy: g.vy, speed: g.T.speed, x: runX(E), base: ground(E),
+      kind: g.m.id, y: g.y, vy: g.vy, speed: g.T.speed, air: (2 * g.T.up) / g.T.g, x: runX(E), base: ground(E),
       things: g.things.map((o) => ({ type: o.type, bad: o.bad, wrong: !!o.wrong, d: o.d, h: o.h })),
     }),
   };
